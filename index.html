@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>A/A/O Governance Check</title>
+<meta name="description" content="Pick an LCA task and the stakes to get its default Assist / Augment / Owned governance tier, a suggested verification intensity, and a draft AI Use & Governance Record.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A/A/O Governance Check">
+<meta property="og:description" content="Pick an LCA task and the stakes to get its default Assist / Augment / Owned governance tier, a suggested verification intensity, and a draft AI Use & Governance Record.">
+<meta property="og:url" content="https://arka-pandit.github.io/aao-governance-check/">
+<meta property="og:image" content="https://arka-pandit.github.io/aao-governance-check/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A/A/O Governance Check: Assist, Augment, Owned tiers for AI use in life cycle assessment">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A/A/O Governance Check">
+<meta name="twitter:description" content="Pick an LCA task and the stakes to get its default Assist / Augment / Owned governance tier, a suggested verification intensity, and a draft AI Use & Governance Record.">
+<meta name="twitter:image" content="https://arka-pandit.github.io/aao-governance-check/og-image.png">
+<style>
+
+:root {
+  --bg: #F3F5FA;
+  --surface: #FFFFFF;
+  --ink: #141A36;
+  --muted: #566184;
+  --line: #D6DCEC;
+  --accent: #1E2761;
+  --accent-ink: #FFFFFF;
+  --band: #1E2761;
+  --band-ink: #F2F5FF;
+  --band-muted: #AEBBE8;
+  --focus: #3B5BDB;
+  --g: #1E7A34; --g-bg: #E5F3E8;
+  --a: #9A5600; --a-bg: #FDF1DF;
+  --r: #B7202A; --r-bg: #FBE7E8;
+  --f-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1126; --surface: #171B38; --ink: #E6EAFB; --muted: #9AA5CE; --line: #2A305C;
+    --accent: #A9BDFF; --accent-ink: #0E1126; --band: #0A0C1D; --band-ink: #EEF1FF; --band-muted: #8D99C9;
+    --focus: #8FA8FF;
+    --g: #7BD894; --g-bg: #15301F;
+    --a: #F2B968; --a-bg: #3A2A12;
+    --r: #FF939B; --r-bg: #3D1B20;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1126; --surface: #171B38; --ink: #E6EAFB; --muted: #9AA5CE; --line: #2A305C;
+  --accent: #A9BDFF; --accent-ink: #0E1126; --band: #0A0C1D; --band-ink: #EEF1FF; --band-muted: #8D99C9;
+  --focus: #8FA8FF;
+  --g: #7BD894; --g-bg: #15301F;
+  --a: #F2B968; --a-bg: #3A2A12;
+  --r: #FF939B; --r-bg: #3D1B20;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; margin: 0; padding-inline: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, .seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.mast { background: var(--band); color: var(--band-ink); padding-block: 28px 26px; }
+.mast .eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--band-muted); margin: 0 0 8px; }
+.mast h1 { font-family: var(--f-display); font-weight: 600; font-size: clamp(28px, 5vw, 42px); line-height: 1.1; margin: 0 0 10px; text-wrap: balance; }
+.mast p { margin: 0; max-width: 62ch; color: var(--band-muted); }
+.mast p strong { color: var(--band-ink); font-weight: 500; }
+
+.app { display: grid; gap: 24px; padding-block: 24px 36px; align-items: start; }
+@media (min-width: 900px) { .app { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); } .result { position: sticky; top: 16px; } }
+.col { display: grid; gap: 16px; min-width: 0; }
+
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 8px; min-width: 0; }
+.step > h2 { font-family: var(--f-display); font-size: 21px; font-weight: 600; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+.step > h2 .n { font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-weight: 500; }
+.step > p.hint { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+.q { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+.q legend, .q > label.lab { display: block; font-weight: 600; font-size: 14px; margin: 0 0 7px; padding: 0; }
+.q .sub { font-weight: 400; color: var(--muted); }
+select, input[type="text"] { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { cursor: pointer; border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: 8px 12px; font-size: 13.5px; line-height: 1.3; flex: 1 1 auto; text-align: center; min-width: 0; }
+.seg label small { display: block; font-size: 12px; font-weight: 400; opacity: .85; margin-top: 2px; }
+.seg input:checked + label { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 500; }
+.seg label:hover { border-color: var(--accent); }
+textarea.short { min-height: 90px; font-family: var(--f-body); font-size: 14px; }
+.note { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+
+.tierbox { border-radius: 6px; padding: 18px; margin-bottom: 14px; border: 1px solid transparent; }
+.tierbox.ASSIST { background: var(--g-bg); color: var(--g); border-color: var(--g); }
+.tierbox.AUGMENT { background: var(--a-bg); color: var(--a); border-color: var(--a); }
+.tierbox.OWNED { background: var(--r-bg); color: var(--r); border-color: var(--r); }
+.tierbox .lab { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .9; margin: 0 0 2px; }
+.tierbox .big { font-family: var(--f-display); font-weight: 600; font-size: 40px; line-height: 1.05; margin: 0 0 8px; letter-spacing: .01em; }
+.tierbox p { color: var(--ink); margin: 0 0 6px; font-size: 14px; }
+.tierbox .meta { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; margin-bottom: 14px; min-width: 0; }
+.panel h3 { font-family: var(--f-display); font-size: 19px; font-weight: 600; margin: 0 0 8px; }
+.panel p { margin: 0 0 10px; font-size: 14px; }
+.intensity { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.pill { display: inline-block; font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.pill.core { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.pill.apply { border-color: var(--accent); color: var(--accent); }
+.pill.light { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.chip { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; background: var(--bg); }
+
+.alert { border: 1px solid var(--r); background: var(--r-bg); color: var(--ink); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+.alert strong { color: var(--r); }
+.alert[hidden] { display: none; }
+
+.cp { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.cp li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.cp li:first-child { border-top: 0; }
+.cp .no { font-family: var(--f-mono); color: var(--muted); font-size: 12px; }
+.cp .nm { min-width: 0; }
+.cp .nm span { display: block; color: var(--muted); font-size: 12.5px; }
+.legend { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+
+textarea { width: 100%; min-height: 330px; font-family: var(--f-mono); font-size: 12.5px; line-height: 1.55; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 12px; resize: vertical; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+button { font: inherit; font-weight: 500; font-size: 14px; border-radius: 4px; padding: 9px 16px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+button.ghost { background: transparent; color: var(--accent); }
+.status { font-size: 13px; color: var(--muted); }
+
+.foot { border-top: 1px solid var(--line); padding-block: 22px 30px; font-size: 13px; color: var(--muted); }
+.foot p { margin: 0 0 8px; max-width: 80ch; }
+.foot strong { color: var(--ink); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .tierbox, .pill { transition: background-color .15s, color .15s; } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="eyebrow">Assist · Augment · Owned &nbsp;|&nbsp; Version 1.0</p>
+    <h1>A/A/O Governance Check</h1>
+    <p>Pick an LCA task, set the stakes, and get its default governance tier, a suggested verification intensity, and a draft <strong>AI Use &amp; Governance Record</strong>. Based on <em>Responsible AI in Life Cycle Assessment</em> (Pandit, 2026).</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="app">
+    <div class="col" id="inputs">
+      <section class="step" aria-labelledby="s1">
+        <h2 id="s1"><span class="n">1</span> The task</h2>
+        <p class="hint">What do you want the AI to help with? An example is loaded so you can see how it works. Change any answer.</p>
+        <div class="q">
+          <label class="lab" for="task">LCA task</label>
+          <select id="task"></select>
+        </div>
+        <div id="custom" hidden>
+          <div class="q"><label class="lab" for="cname">Name this task</label><input id="cname" type="text" maxlength="120" placeholder="e.g., AI-assisted supplier data mapping" autocomplete="off"></div>
+          <p class="note">This task is not on the Automation Map, so the tool suggests a tier from two questions. Treat it as a starting point and record your rationale.</p>
+          <fieldset class="q"><legend>What is the AI doing?</legend><div class="seg" id="seg-act"></div></fieldset>
+          <fieldset class="q"><legend>Does it shape the study's design or conclusions? <span class="sub">(functional unit, boundary, allocation, impact categories, significance, conclusions)</span></legend><div class="seg" id="seg-shape"></div></fieldset>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s2">
+        <h2 id="s2"><span class="n">2</span> The stakes</h2>
+        <p class="hint">The tier sets the minimum kind of oversight. These four answers set how intense the verification should be.</p>
+        <fieldset class="q"><legend>How much could this item move the results?</legend><div class="seg" id="seg-m1"></div></fieldset>
+        <fieldset class="q"><legend>What happens if the output is wrong?</legend><div class="seg" id="seg-m2"></div></fieldset>
+        <fieldset class="q"><legend>How good is the underlying data?</legend><div class="seg" id="seg-m3"></div></fieldset>
+        <fieldset class="q"><legend>Can you check the output against a source?</legend><div class="seg" id="seg-m4"></div></fieldset>
+      </section>
+
+      <section class="step" aria-labelledby="s3">
+        <h2 id="s3"><span class="n">3</span> The data</h2>
+        <p class="hint">Checkpoint 9. A calculation can be sound and still be unacceptable because of where the data went.</p>
+        <fieldset class="q"><legend>Does the input include confidential data? <span class="sub">(supplier-specific, customer, proprietary parameters)</span></legend><div class="seg" id="seg-d1"></div></fieldset>
+        <fieldset class="q" id="d2wrap" hidden><legend>Is the AI tool approved for this kind of data?</legend><div class="seg" id="seg-d2"></div></fieldset>
+      </section>
+      <div class="row" style="margin-top:0"><button type="button" class="ghost" id="reset">Reset to example</button></div>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="alert" id="alert" role="status" hidden></div>
+      <div class="tierbox" id="tierbox">
+        <p class="lab" id="tier-lab"></p>
+        <p class="big" id="tier-name"></p>
+        <p id="tier-def"></p>
+        <p id="tier-why"></p>
+        <p class="meta" id="tier-meta"></p>
+      </div>
+
+      <div class="panel">
+        <h3>Verification intensity</h3>
+        <div class="intensity"><span class="pill core" id="int-pill"></span><span id="int-score" class="status"></span></div>
+        <p id="int-text"></p>
+        <div class="chips" id="int-chips"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Practitioner override</h3>
+        <p>Tiers are defaults. If the context of your study justifies a different tier, select it and document why. Checkpoint emphasis never drops below the default tier's level; an upward override raises it.</p>
+        <div class="q"><label class="lab" for="override">Practitioner-selected tier</label>
+          <select id="override"><option value="">Use the tier shown above</option><option value="ASSIST">ASSIST</option><option value="AUGMENT">AUGMENT</option><option value="OWNED">OWNED</option></select></div>
+        <div class="q" id="justwrap" hidden><label class="lab" for="justification">Override rationale</label>
+          <textarea id="justification" class="short" placeholder="Why a different tier fits this case, and which equivalent or stronger controls you apply."></textarea>
+          <div class="alert" id="ovr-alert" hidden></div></div>
+      </div>
+
+      <div class="panel">
+        <h3>Where to put your effort</h3>
+        <ul class="cp" id="cp"></ul>
+        <p class="legend"><span class="pill core">Core</span> do it and record it. <span class="pill apply">Apply</span> do it where relevant. <span class="pill light">Light touch</span> a quick check is enough. This emphasis is the tool's suggestion, not a requirement of the paper or of ISO. All nine remain useful on any study.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Draft AI Use &amp; Governance Record</h3>
+        <p>Known fields are filled in. Complete the bracketed fields, then paste it into your study file.</p>
+        <label for="rec" class="status" style="display:block;margin-bottom:6px">Draft record</label>
+        <textarea id="rec" readonly></textarea>
+        <div class="row"><button type="button" id="copy">Copy record</button><button type="button" class="ghost" id="download">Download .txt</button><span class="status" id="copied" role="status"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p><strong>A decision aid, not a determination.</strong> Tiers are default governance classifications from the Automation Map (Version 1.0), not universal rules. Context may justify a different classification where you document the rationale and apply equivalent or stronger controls. The verification intensity and checkpoint emphasis come from simple, visible rules: an indicative stakes score of 3 or more is Enhanced, 6 or more is Intensive, and a public comparative claim or regulatory use sets a floor of Enhanced. These are heuristics that have not been empirically validated. They are not ISO requirements and do not certify a study.</p>
+    <p>Independent practitioner framework, informed by ISO 14040/14044. It is not an ISO interpretation or standard, and it is not issued or endorsed by any employer, standards organization, or professional association. Everything runs in your browser. Nothing you enter is sent anywhere, and the page loads no external fonts, scripts, or analytics. As with any web page, the host (GitHub Pages) can see that the page was requested.</p>
+    <p>Pandit, A. (2026). <em>Responsible AI in Life Cycle Assessment: A Practitioner Framework for Governance, Disclosure, and Accountability</em> (Version 1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.23676064" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.23676064</a></p>
+    <p>Licensed CC BY-NC 4.0 with attribution (see the repository README for the full terms). Use within your own LCA practice, internal QA, and client reports is welcomed; commercial incorporation needs separate permission. Feedback: pandit_arka@outlook.com</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var TASKS = [
+    ["Goal & Scope","Literature / background synthesis","ASSIST","§4.2","Fast summarization of public literature; verifiable against sources."],
+    ["Goal & Scope","Functional unit definition","OWNED","§4.2.3.2","Value-laden, application-specific judgment; drives the entire study."],
+    ["Goal & Scope","System boundary & cut-off criteria","OWNED","§4.2.3.3","Determines what is excluded; must be defensible to reviewers."],
+    ["Goal & Scope","Impact category selection","OWNED","§4.2.3.4, §4.4.2.2","Determines which environmental trade-offs are assessed. AI can propose candidates; where the choice is consequential, the practitioner owns it. A prescribed category set (for example, set by a PCR) is a lower-intensity case."],
+    ["LCI","Unit process / database search","ASSIST","§4.3.2","Similarity search across LCI databases is a strong, low-risk AI use case."],
+    ["LCI","Data gap-filling / proxy estimation","AUGMENT","§4.2.3.6","Treatment of missing data must be documented as an assumption with justification, never silently interpolated."],
+    ["LCI","Allocation method selection","OWNED","§4.3.4.2","Requires the ISO allocation hierarchy judgment (avoid, then physical, then other relationship).","alloc"],
+    ["LCI","Emission factor generation: calculation / blending","AUGMENT","§4.3.2–4.3.3","AI can calculate or blend candidate factors; the calculation path must be visible and the inputs sourced."],
+    ["LCI","Emission factor acceptance & methodological use","OWNED","§4.3.3.2","Whether a novel or blended factor is fit for the study is a practitioner decision; factors without lineage are not verifiable or reproducible."],
+    ["LCIA","Classification & characterization (established methods)","ASSIST","§4.4.2.3–4","Standardized calculation, not a judgment call, once the method is chosen."],
+    ["LCIA","Normalization & weighting: calculation","AUGMENT","§4.4.3.2, §4.4.3.4","AI can compute normalized and weighted results from a stated method."],
+    ["LCIA","Selecting weighting principles & interpreting weighted results","OWNED","§4.4.3.4","Optional, value-laden choices; the principle used and what the weighted result means stay practitioner-owned and disclosed."],
+    ["LCIA","Selection & validation of a novel AI-based impact model","OWNED","§4.4.2.2","Method selection and fitness-for-purpose stay practitioner-owned; explainability and validation become part of that justification, not a reason to avoid the tool."],
+    ["Interpretation","Draft narrative synthesis","AUGMENT","§4.5.1","Useful first draft; high hallucination risk, so it must be checked line by line against LCI/LCIA data."],
+    ["Interpretation","Identification of significant issues","OWNED","§4.5.2","Core professional judgment about what matters and why."],
+    ["Interpretation","Completeness / consistency / sensitivity checks","AUGMENT","§4.5.3","AI can run or accelerate checks; the practitioner interprets and signs off."],
+    ["Interpretation","Conclusions & limitations statement","OWNED","§4.5.4","Must be authored and owned by the practitioner responsible for the study."],
+    ["Reporting","Formatting, drafting boilerplate, executive summaries","ASSIST","§5","Low risk if content is verified before use."],
+    ["Critical Review","Response to reviewer comments","OWNED","§6","Requires accountable, first-person methodological defense."]
+  ].map(function (r, i) { return { id: String(i), phase: r[0], name: r[1], tier: r[2], anchor: r[3], why: r[4], alloc: r[5] === "alloc" }; });
+
+  var DEF = {
+    ASSIST: "AI can perform or draft the task; the practitioner verifies sources and output as appropriate.",
+    AUGMENT: "AI can materially support the task, but practitioner verification, methodological judgment, and documentation are required.",
+    OWNED: "The methodological decision remains practitioner-owned. AI may inform the decision but should not be treated as the accountable decision-maker."
+  };
+  var CHECKS = [
+    ["Provenance", "Every AI-touched data point traced to a documented source"],
+    ["Allocation", "Method justified by the practitioner, not just adopted from AI"],
+    ["Reproducibility", "A reviewer could audit the AI-assisted step"],
+    ["Documentation & disclosure", "Recorded internally; external disclosure proportionate"],
+    ["Verification", "Output independently checked against source data"],
+    ["Uncertainty", "Uncertainty of AI-based estimates propagated and disclosed"],
+    ["Interpretation ownership", "Conclusions authored by the practitioner"],
+    ["Critical review readiness", "Survives “show me how you got this”"],
+    ["Data confidentiality & tool control", "Confidential data processed only in approved tools"]
+  ];
+  var BASE = {
+    ASSIST:  ["apply","light","light","apply","core","light","light","light","core"],
+    AUGMENT: ["core","light","core","core","core","core","apply","apply","core"],
+    OWNED:   ["core","apply","core","core","core","core","core","core","core"]
+  };
+  var Q = {
+    act:   { name: "Retrieve, transform, or decide?", opts: [["R","Retrieve","Finds existing information"],["T","Transform","Summarizes, calculates, interpolates, drafts"],["D","Decide","Chooses a method, boundary, proxy, or conclusion"]], def: "T" },
+    shape: { opts: [["N","No"],["P","Partly"],["Y","Yes"]], def: "N" },
+    m1: { name: "Contribution to results", opts: [["0","Minor"],["1","Moderate"],["2","Major or unknown"]], def: "1" },
+    m2: { name: "Consequence of error", opts: [["0","Internal screening"],["1","Client deliverable"],["2","Public comparative claim, regulatory or certification use"]], def: "1" },
+    m3: { name: "Data quality", opts: [["0","Well characterized"],["1","Some gaps"],["2","Sparse or highly uncertain"]], def: "1" },
+    m4: { name: "Checkability", opts: [["0","Directly, quickly"],["1","With some effort"],["2","Hard to check independently"]], def: "1" },
+    d1: { opts: [["N","No"],["Y","Yes"]], def: "N" },
+    d2: { opts: [["Y","Yes, approved"],["N","No"],["U","Not sure"]], def: "U" }
+  };
+  var DEFAULT_TASK = "5";
+  var RANK = { ASSIST: 0, AUGMENT: 1, OWNED: 2 };
+
+  function $(id) { return document.getElementById(id); }
+  var state = {};
+
+  function seg(id, key, opts) {
+    var h = "";
+    opts.forEach(function (o) {
+      var i = id + "-" + o[0];
+      h += '<input type="radio" name="' + id + '" id="' + i + '" value="' + o[0] + '"><label for="' + i + '">' + o[1] + (o[2] ? "<small>" + o[2] + "</small>" : "") + "</label>";
+    });
+    $("seg-" + key).innerHTML = h;
+  }
+  function build() {
+    var sel = $("task"), h = "", phase = "";
+    TASKS.forEach(function (t) {
+      if (t.phase !== phase) { if (phase) h += "</optgroup>"; h += '<optgroup label="' + t.phase + '">'; phase = t.phase; }
+      h += '<option value="' + t.id + '">' + t.name + "</option>";
+    });
+    h += '</optgroup><optgroup label="Not on the map"><option value="other">Another task (suggest a tier)</option></optgroup>';
+    sel.innerHTML = h;
+    ["act","shape","m1","m2","m3","m4","d1","d2"].forEach(function (k) { seg(k, k, Q[k].opts); });
+    document.querySelectorAll('.seg input').forEach(function (el) { el.addEventListener("change", function () {
+      state[el.name] = el.value;
+      if (el.name === "act" || el.name === "shape") {
+        state.override = ""; state.just = "";
+        $("override").value = ""; $("justification").value = "";
+      }
+      render();
+    }); });
+    sel.addEventListener("change", function () {
+      state.task = sel.value;
+      state.override = ""; state.just = "";
+      $("override").value = ""; $("justification").value = "";
+      state.d2 = "U"; $("d2-U").checked = true;
+      render();
+    });
+    $("cname").addEventListener("input", function () { state.cname = this.value; render(); });
+    $("override").addEventListener("change", function () { state.override = this.value; render(); });
+    $("justification").addEventListener("input", function () { state.just = this.value; render(); });
+    $("reset").addEventListener("click", reset);
+    $("copy").addEventListener("click", copy);
+    $("download").addEventListener("click", download);
+  }
+  function reset() {
+    state = { task: DEFAULT_TASK, override: "", just: "", cname: "" };
+    $("cname").value = "";
+    $("override").value = "";
+    $("justification").value = "";
+    Object.keys(Q).forEach(function (k) { state[k] = Q[k].def; });
+    $("task").value = DEFAULT_TASK;
+    Object.keys(Q).forEach(function (k) { var el = $(k + "-" + state[k]); if (el) el.checked = true; });
+    render();
+  }
+
+  function currentTask() {
+    if (state.task === "other") {
+      var tier = (state.act === "D" || state.shape === "Y") ? "OWNED" : (state.act === "T" || state.shape === "P") ? "AUGMENT" : "ASSIST";
+      var why = state.act === "D" ? "The AI would be making a methodological decision." :
+                state.shape === "Y" ? "The task shapes the study's design or conclusions." :
+                state.act === "T" ? "The AI would be reshaping evidence, which needs verification." :
+                state.shape === "P" ? "The task partly shapes the study, so enhanced oversight applies." :
+                "The AI would retrieve existing, checkable information.";
+      return { name: (state.cname || "").trim() || "Task not on the map", tier: tier, anchor: "", why: why + " Suggested by this tool, not a map classification.", alloc: false, custom: true };
+    }
+    var t = TASKS[+state.task];
+    return { name: t.name, tier: t.tier, anchor: t.anchor, why: t.why, alloc: t.alloc, custom: false, phase: t.phase };
+  }
+
+  function intensity() {
+    var s = +state.m1 + +state.m2 + +state.m3 + +state.m4;
+    var lvl = s >= 6 ? 2 : s >= 3 ? 1 : 0;
+    var floor = false;
+    if (state.m2 === "2" && lvl < 1) { lvl = 1; floor = true; }
+    return { score: s, lvl: lvl, floor: floor, name: ["Standard", "Enhanced", "Intensive"][lvl] };
+  }
+  var MIN_TXT = {
+    ASSIST: "Tier minimum (ASSIST): verify sources and output as appropriate for the task.",
+    AUGMENT: "Tier minimum (AUGMENT): practitioner verification, methodological judgment, and documentation are all required.",
+    OWNED: "Tier minimum (OWNED): you make and record the decision. AI output is input to that decision, never the decision itself, and you document why it was accepted, modified, or rejected."
+  };
+  var INT_TEXT = {
+    ASSIST: [
+      "Standard intensity: spot-check the output against its source and record what you checked.",
+      "Enhanced intensity: check every value that feeds the result against its source.",
+      "Intensive intensity: verify all key values independently, preferably with a second practitioner, before relying on the output."
+    ],
+    AUGMENT: [
+      "Standard intensity: check the output against its sources and document the assumptions and what you verified.",
+      "Enhanced intensity: check every value that feeds the result against its source and carry the uncertainty into the sensitivity analysis.",
+      "Intensive intensity: verify all key values independently, preferably with a second practitioner, and run a documented sensitivity or scenario test before relying on the output."
+    ],
+    OWNED: [
+      "Standard intensity: check what the AI supplied against sources and record your own reasoning for the decision.",
+      "Enhanced intensity: independently check every value or precedent the AI supplied, and carry the uncertainty into the sensitivity analysis.",
+      "Intensive intensity: add a second-practitioner review of the decision and its rationale, and a documented sensitivity or scenario test of the choice."
+    ]
+  };
+
+  function dataFlag() {
+    return state.d1 === "Y" && state.d2 !== "Y";
+  }
+
+  function render() {
+    var t = currentTask(), it = intensity();
+    $("custom").hidden = state.task !== "other";
+    $("d2wrap").hidden = state.d1 !== "Y";
+
+    var tb = $("tierbox");
+    tb.className = "tierbox " + t.tier;
+    $("tier-lab").textContent = t.custom ? "Suggested governance tier" : "Default governance tier";
+    $("tier-name").textContent = t.tier;
+    $("tier-def").textContent = DEF[t.tier];
+    $("tier-why").textContent = t.why;
+    var chosen = state.override || t.tier;
+    var overridden = chosen !== t.tier;
+    $("tier-meta").textContent = (t.custom ? "Outside the Automation Map" : t.phase + "  ·  ISO 14044 anchor " + t.anchor + " (informed by, not quoted from, the standard)") + (overridden ? "  ·  Practitioner-selected tier: " + chosen + " (override)" : "");
+    $("justwrap").hidden = !overridden;
+    var oa = $("ovr-alert");
+    if (overridden && !(state.just || "").trim()) { oa.hidden = false; oa.innerHTML = "<strong>Rationale required.</strong> Record why " + chosen + " fits this case and which equivalent or stronger controls you apply."; }
+    else { oa.hidden = true; oa.textContent = ""; }
+
+    $("int-pill").textContent = it.name;
+    $("int-score").textContent = "Indicative stakes score " + it.score + " of 8" + (it.floor ? ", raised to Enhanced by the consequence floor" : "");
+    var effTier = RANK[state.override || t.tier] > RANK[t.tier] ? state.override : t.tier;
+    $("int-text").textContent = MIN_TXT[effTier] + " " + INT_TEXT[effTier][it.lvl];
+    var chips = [
+      "Contribution: " + Q.m1.opts[+state.m1][1],
+      "Consequence: " + Q.m2.opts[+state.m2][1],
+      "Data: " + Q.m3.opts[+state.m3][1],
+      "Checkability: " + Q.m4.opts[+state.m4][1]
+    ];
+    $("int-chips").innerHTML = chips.map(function (c) { return '<span class="chip">' + c + "</span>"; }).join("");
+
+    var eTier = effTier;
+    var base = BASE[eTier].slice();
+    if (t.alloc) base[1] = "core";
+    base = base.map(function (s) {
+      if (it.lvl >= 1 && s === "light") s = "apply";
+      else if (it.lvl === 2 && s === "apply") s = "core";
+      return s;
+    });
+    if (state.d1 === "Y") base[8] = "core";
+    var label = { core: "Core", apply: "Apply", light: "Light touch" };
+    $("cp").innerHTML = CHECKS.map(function (c, i) {
+      return '<li><span class="no">' + (i + 1) + '</span><span class="nm">' + c[0] + "<span>" + c[1] + '</span></span><span class="pill ' + base[i] + '">' + label[base[i]] + "</span></li>";
+    }).join("");
+
+    var al = $("alert");
+    if (dataFlag()) {
+      al.hidden = false;
+      al.innerHTML = "<strong>Checkpoint 9 is not met.</strong> Confidential data is involved and the tool is " + (state.d2 === "N" ? "not approved" : "not confirmed as approved") + " for it. Resolve this before the AI touches the data; the tier and intensity below assume it is resolved.";
+    } else { al.hidden = true; al.textContent = ""; }
+
+    $("rec").value = record(t, it, base);
+    $("copied").textContent = "";
+  }
+
+  function record(t, it, base) {
+    var L = [];
+    var chosen = state.override || t.tier;
+    L.push("AI USE & GOVERNANCE RECORD (draft)");
+    L.push("Generated: " + new Date().toISOString().slice(0, 10));
+    L.push("");
+    L.push("AI touchpoint: [fill in: short label for the point in the workflow]");
+    L.push("LCA task: " + (t.custom ? ((state.cname || "").trim() || "[fill in: name the task]") : t.name));
+    L.push("Default governance tier: " + t.tier + (t.custom ? " (suggested by A/A/O Governance Check; task not on the Automation Map)" : " (Automation Map v1.0 default)"));
+    if (chosen !== t.tier) {
+      L.push("Practitioner-selected tier: " + chosen + " (override)");
+      L.push("Override rationale: " + ((state.just || "").trim() || "[REQUIRED, not provided]"));
+    } else { L.push("Practitioner-selected tier: " + t.tier + " (no override)"); }
+    if (t.custom) {
+      L.push("AI activity: " + Q.act.opts.filter(function (o) { return o[0] === state.act; })[0][1]);
+      L.push("Influence on study design or conclusions: " + Q.shape.opts.filter(function (o) { return o[0] === state.shape; })[0][1]);
+      L.push("Classification rationale: " + t.why);
+    } else {
+      L.push("Classification rationale: " + t.why + " (Automation Map v1.0; ISO 14044 anchor " + t.anchor + ")");
+    }
+    L.push("Materiality / verification intensity: " + it.name + " (indicative stakes score " + it.score + "/8; contribution: " + Q.m1.opts[+state.m1][1].toLowerCase() + "; consequence: " + Q.m2.opts[+state.m2][1].toLowerCase() + "; data: " + Q.m3.opts[+state.m3][1].toLowerCase() + "; checkability: " + Q.m4.opts[+state.m4][1].toLowerCase() + ")");
+    L.push("Purpose / AI role: [fill in: retrieval, transformation, candidate generation, drafting]");
+    L.push("Tool / model: [fill in: name and version]");
+    L.push("Sources / data used: [fill in]");
+    var dh = state.d1 === "Y" ? "Confidential data: yes; tool approved for it: " + ({ Y: "yes", N: "NO", U: "NOT CONFIRMED" })[state.d2] : "Confidential data: no";
+    L.push("Data handling / tool approval: " + dh);
+    var effT = RANK[chosen] > RANK[t.tier] ? chosen : t.tier;
+    L.push("Suggested verification (tool guidance): " + INT_TEXT[effT][it.lvl].replace(/^[A-Za-z]+ intensity: /, ""));
+    L.push("Human verification performed: [fill in: what was checked, by whom, against what]");
+    L.push("Practitioner disposition: [Accepted / Modified / Rejected]");
+    L.push("Disposition rationale: [fill in: why the output was accepted, modified, or rejected]");
+    L.push("Methodological decision owner: [fill in: the accountable practitioner]");
+    L.push("Uncertainty / limitations: [fill in]");
+    L.push("");
+    L.push("Suggested checkpoint emphasis (tool guidance, not a requirement):");
+    var lab = { core: "Core", apply: "Apply", light: "Light touch" };
+    CHECKS.forEach(function (c, i) { L.push("  " + (i + 1) + ". " + c[0] + ": " + lab[base[i]]); });
+    L.push("");
+    L.push("Draft generated with the A/A/O Governance Check. Based on Pandit, A. (2026), Responsible AI in Life Cycle Assessment, v1.0, https://doi.org/10.5281/zenodo.23676064");
+    return L.join("\n");
+  }
+
+  function copy() {
+    var ta = $("rec"), msg = $("copied");
+    function fallback() { ta.focus(); ta.select(); msg.textContent = "Selected. Press Ctrl+C (Cmd+C on Mac) to copy."; }
+    try {
+      navigator.clipboard.writeText(ta.value).then(function () { msg.textContent = "Copied."; }, fallback);
+    } catch (e) { fallback(); }
+  }
+
+  function download() {
+    var msg = $("copied");
+    try {
+      var blob = new Blob([$("rec").value.replace(/\n/g, "\r\n")], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "AAO_Governance_Record_" + new Date().toISOString().slice(0, 10) + ".txt";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      msg.textContent = "Downloaded.";
+    } catch (e) { msg.textContent = "Download is blocked in this view. Use Copy record instead."; }
+  }
+
+  build();
+  reset();
+})();
+</script>
+</body>
+</html>
